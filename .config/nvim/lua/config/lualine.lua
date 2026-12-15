@@ -114,6 +114,7 @@ return {
     lualine_c = {},
     lualine_x = {},
     lualine_y = {
+      { function() return require('config.perforce').get_status() end },
       {
         function()
           local ok, qb = pcall(require, "quickbuild")

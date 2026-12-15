@@ -79,6 +79,12 @@ local buffers = require('config.buffers')
 local other = require('config.other')
 local editing = require('config.editing')
 local scrolling = require('config.scrolling')
+local perforce = require('config.perforce')
+
+vim.api.nvim_create_autocmd('BufReadPost', {
+  callback = function(args) perforce.refresh_status(args.buf) end,
+  desc = 'Update Perforce status',
+})
 
 vim.keymap.set({'n', 'x', 'o'}, 's', '<Plug>(leap-anywhere)')
 
@@ -115,6 +121,8 @@ vim.keymap.set("n", "<leader>v1f", function() require('fzf-lua').git_diff({ ref 
 vim.keymap.set("n", "<leader>v2f", function() require('fzf-lua').git_diff({ ref = 'HEAD~2' }) end)
 vim.keymap.set("n", "<leader>v3f", function() require('fzf-lua').git_diff({ ref = 'HEAD~3' }) end)
 vim.keymap.set("n", "<leader>vuf", function() require('fzf-lua').git_diff({ ref = '@{u}' }) end)
+
+vim.keymap.set("n", "<leader>pe", perforce.edit_current_file)
 
 vim.keymap.set("n", "<leader>w", "<cmd>ClangFormat<cr><cmd>write<cr>")
 
